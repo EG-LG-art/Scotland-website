@@ -46,16 +46,24 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 .folio{display:flex;align-items:center;gap:14px;justify-content:center;font-family:var(--fellsc);color:var(--faint);letter-spacing:.2em;font-size:14px;margin:0 0 6px}
 .folio::before,.folio::after{content:"";height:1px;width:56px;background:currentColor;opacity:.5}
-h2.title{font-family:var(--fell);font-weight:400;text-align:center;font-size:clamp(36px,6vw,64px);line-height:1.02;margin:0 0 10px}
+h2.title{font-family:var(--fell);font-weight:400;text-align:center;font-size:clamp(34px,min(6vw,7vh),64px);line-height:1.02;margin:0 0 10px}
 .lede{max-width:660px;margin:0 auto;text-align:center;font-style:italic;color:var(--ink-soft);font-size:20px}
 
 /* ---------- The map ---------- */
-.mapsec{padding:clamp(48px,8vh,90px) 0 30px;position:relative}
-.mapframe{position:relative;margin:26px auto 0;max-width:1180px;border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:5px;background:#f2e8d3;box-shadow:var(--shadow)}
+/* The heading, map and the line under it should fit on one screen: the map's width is
+   capped by the screen height. --map-chrome is everything on screen that is not the map. */
+.mapsec{--map-chrome:calc(170px + 20vh);padding:clamp(16px,3vh,40px) 0 30px;position:relative}
+.mapsec .lede{font-size:clamp(16px,2.3vh,20px);line-height:1.45}
+.mapframe{position:relative;margin:clamp(12px,2vh,26px) auto 0;max-width:min(1180px,calc((100svh - var(--map-chrome)) * 1.5));border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:5px;background:#f2e8d3;box-shadow:var(--shadow)}
 .mapframe svg{display:block;width:100%;height:auto}
 @media (max-width:760px){
   .mapframe{overflow-x:auto;-webkit-overflow-scrolling:touch;outline-offset:3px}
-  .mapframe svg{width:900px;max-width:none}
+  .mapframe{max-width:none}
+  .mapsec{--map-chrome:420px}
+  .mapframe svg{height:clamp(260px,calc(100svh - var(--map-chrome)),600px);width:auto;aspect-ratio:3/2;max-width:none}
+  .maphelp{gap:2px 16px;margin-top:10px}
+  .maphelp .counter{font-size:20px;margin:0}
+  .maphelp .hand{font-size:18px!important}
   .mapframe::after{content:"← swipe the map →";position:sticky;left:0;display:block;text-align:center;font-family:var(--hand);font-size:20px;background:#f2e8d3;border-top:1px solid var(--paper-3)}
 }
 .map .water{fill:#cfe0de}
@@ -97,7 +105,8 @@ h2.title{font-family:var(--fell);font-weight:400;text-align:center;font-size:cla
 .smoke{animation:smoke 4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
 @keyframes smoke{0%,100%{opacity:.5;transform:translateY(0) scale(1)}50%{opacity:.9;transform:translateY(-6px) scale(1.08)}}
 
-.maphelp{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between;align-items:center;margin:20px auto 0;max-width:1180px}
+.maphelp{display:flex;flex-wrap:wrap;gap:0 26px;justify-content:space-between;align-items:center;line-height:1.35;margin:16px auto 0;max-width:min(1180px,calc((100svh - var(--map-chrome)) * 1.5))}
+@media (max-width:760px){.maphelp{max-width:none}}
 .counter{font-family:var(--hand);font-size:24px}
 .counter .pips{display:inline-flex;gap:5px;vertical-align:middle;margin-left:8px}
 .counter .pips i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--ink);display:block}
@@ -212,7 +221,11 @@ figcaption{font-family:var(--hand);font-size:21px;color:var(--ink-soft);margin-t
 .cards-table{cursor:pointer}
 
 /* ---------- House: dolls' house ---------- */
-.dolls{max-width:1100px;margin:20px auto 0;position:relative}
+/* Heading, house and its buttons fit on one screen: width capped by screen height (house is 1200 x 760). */
+#ch-house{--house-chrome:285px}
+#ch-house .chapter-body{padding-top:0}
+#ch-house .lede{font-size:clamp(16px,2.3vh,20px);line-height:1.45}
+.dolls{max-width:min(1100px,calc((100svh - var(--house-chrome,300px)) * 1.579));margin:clamp(10px,2vh,20px) auto 0;position:relative}
 .dolls svg{width:100%;height:auto;display:block}
 .room{cursor:pointer}
 .room rect.box{fill:#f7efdd;stroke:var(--ink);stroke-width:2;transition:fill .3s}
@@ -227,7 +240,7 @@ figcaption{font-family:var(--hand);font-size:21px;color:var(--ink-soft);margin-t
 .night .dolls svg .star{opacity:1}
 .dolls svg .star{opacity:0;transition:opacity .6s}
 .dolls svg .sky{transition:fill .6s}
-.dolls-tools{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 0}
+.dolls-tools{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:clamp(10px,2vh,18px) 0 0}
 
 .roompanel{position:fixed;z-index:90;inset:0;display:none}
 .roompanel.open{display:block}
