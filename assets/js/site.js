@@ -35,6 +35,7 @@ function openChapter(id, anchor) {
   openCh = el;
   el.classList.add('open');
   document.body.classList.add('locked');
+  document.body.classList.toggle('on-booking', id === 'booking');
   el.scrollTop = 0;
   closeDrawer();
   requestAnimationFrame(() => {
@@ -49,7 +50,7 @@ function closeChapter() {
   openCh.classList.remove('open');
   $$('video', openCh).forEach(v => v.pause());
   openCh = null;
-  document.body.classList.remove('locked');
+  document.body.classList.remove('locked', 'on-booking');
   if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 }
 function route() {
@@ -459,6 +460,8 @@ $('#dealBtn').addEventListener('click', () => {
 const env = $('#envelope'), letter = $('#letter');
 const openEnv = () => { env.classList.add('open'); env.setAttribute('aria-expanded', 'true'); setTimeout(() => letter.classList.add('show'), 450); };
 env.addEventListener('click', openEnv);
+// The floating "Book your stay" button skips the seal and shows the details straight away.
+$('#bookfab').addEventListener('click', () => { if (!env.classList.contains('open')) openEnv(); });
 env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } });
 $('#enquiry').addEventListener('submit', e => {
   e.preventDefault();
